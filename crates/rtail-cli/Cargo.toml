@@ -1,0 +1,18 @@
+[package]
+name = "rtail-cli"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "rtail"
+path = "src/main.rs"
+
+[dependencies]
+rtail-core = { path = "../rtail-core" }
+rtail-watch = { path = "../rtail-watch" }
+rtail-buffer = { path = "../rtail-buffer" }
+tokio = { workspace = true }
+clap = { workspace = true }
+anyhow = "1.0"
