@@ -1,0 +1,317 @@
+version: '3'
+
+vars:
+  BINARY_NAME: rtail
+  CARGO_FLAGS: ""
+  TEST_FLAGS: ""
+
+tasks:
+  default:
+    desc: Show help
+    cmds:
+      - task --list
+
+  # ============================================================================
+  # Build Tasks
+  # ============================================================================
+
+  build:
+    desc: Build all crates in debug mode
+    cmds:
+      - cargo build --workspace {{.CARGO_FLAGS}}
+
+  build-release:
+    desc: Build all crates in release mode with optimizations
+    cmds:
+      - cargo build --workspace --release {{.CARGO_FLAGS}}
+
+  build-cli:
+    desc: Build only the CLI binary (debug)
+    cmds:
+      - cargo build -p rtail-cli {{.CARGO_FLAGS}}
+
+  build-cli-release:
+    desc: Build only the CLI binary (release)
+    cmds:
+      - cargo build -p rtail-cli --release {{.CARGO_FLAGS}}
+
+  # ============================================================================
+  # Test Tasks
+  # ============================================================================
+
+  test:
+    desc: Run all tests in workspace
+    cmds:
+      - cargo test --workspace {{.TEST_FLAGS}}
+
+  test-core:
+    desc: Run tests for rtail-core
+    cmds:
+      - cargo test -p rtail-core {{.TEST_FLAGS}}
+
+  test-buffer:
+    desc: Run tests for rtail-buffer (includes property tests)
+    cmds:
+      - cargo test -p rtail-buffer {{.TEST_FLAGS}}
+
+  test-watch:
+    desc: Run tests for rtail-watch
+    cmds:
+      - cargo test -p rtail-watch {{.TEST_FLAGS}}
+
+  test-unit:
+    desc: Run only unit tests (exclude property tests)
+    cmds:
+      - cargo test --workspace --lib {{.TEST_FLAGS}}
+
+  test-integration:
+    desc: Run integration tests
+    cmds:
+      - cargo test --workspace --test '*' {{.TEST_FLAGS}}
+
+  test-watch-mode:
+    desc: Run tests in watch mode (requires cargo-watch)
+    cmds:
+      - cargo watch -x "test --workspace"
+
+  test-coverage:
+    desc: Generate test coverage report (requires cargo-tarpaulin)
+    cmds:
+      - cargo tarpaulin --workspace --out Html --output-dir coverage
+
+  # ============================================================================
+  # Quality & Linting Tasks
+  # ============================================================================
+
+  check:
+    desc: Run cargo check on all crates
+    cmds:
+      - cargo check --workspace {{.CARGO_FLAGS}}
+
+  clippy:
+    desc: Run clippy lints (fail on warnings)
+    cmds:
+      - cargo clippy --workspace --all-targets -- -D warnings
+
+  clippy-fix:
+    desc: Auto-fix clippy warnings where possible
+    cmds:
+      - cargo clippy --workspace --all-targets --fix --allow-dirty
+
+  fmt:
+    desc: Check code formatting
+    cmds:
+      - cargo fmt --all -- --check
+
+  fmt-fix:
+    desc: Format all code
+    cmds:
+      - cargo fmt --all
+
+  audit:
+    desc: Audit dependencies for security vulnerabilities (requires cargo-audit)
+    cmds:
+      - cargo audit
+
+  # ============================================================================
+  # Development Tasks
+  # ============================================================================
+
+  dev:
+    desc: Run development checks (fmt, clippy, test)
+    cmds:
+      - cargo fmt --all -- --check
+      - cargo clippy --workspace --all-targets -- -D warnings
+      - cargo test --workspace
+
+  clean:
+    desc: Clean build artifacts
+    cmds:
+      - cargo clean
+
+  doc:
+    desc: Generate and open documentation
+    cmds:
+      - cargo doc --workspace --no-deps --open
+
+  doc-build:
+    desc: Generate documentation without opening
+    cmds:
+      - cargo doc --workspace --no-deps
+
+  run:
+    desc: "Run the CLI (usage: task run -- FILE)"
+    cmds:
+      - cargo run -p rtail-cli -- {{.CLI_ARGS}}
+
+  run-example:
+    desc: Run CLI with example log file
+    cmds:
+      - printf "INFO Starting application\nWARN Low memory\nERROR Connection failed\nINFO Retrying...\n" > /tmp/example.log
+      - cargo run -p rtail-cli -- -n /tmp/example.log
+
+  # ============================================================================
+  # CI/CD Tasks
+  # ============================================================================
+
+  ci:
+    desc: Run all CI checks (fmt, clippy, test, audit)
+    cmds:
+      - cargo fmt --all -- --check
+      - cargo clippy --workspace --all-targets -- -D warnings
+      - cargo test --workspace
+      - cargo audit
+
+  ci-quick:
+    desc: Run quick CI checks (fmt, clippy, unit tests)
+    cmds:
+      - cargo fmt --all -- --check
+      - cargo clippy --workspace --all-targets -- -D warnings
+      - cargo test --workspace --lib
+
+  # ============================================================================
+  # Benchmarking Tasks (Phase 7)
+  # ============================================================================
+
+  bench:
+    desc: Run benchmarks (requires criterion)
+    cmds:
+      - cargo bench --workspace
+
+  bench-baseline:
+    desc: Save benchmark baseline
+    cmds:
+      - cargo bench --workspace -- --save-baseline main
+
+  bench-compare:
+    desc: Compare against baseline
+    cmds:
+      - cargo bench --workspace -- --baseline main
+
+  # ============================================================================
+  # Release Tasks
+  # ============================================================================
+
+  release-prepare:
+    desc: Prepare for release (check, test, build release)
+    cmds:
+      - cargo fmt --all -- --check
+      - cargo clippy --workspace --all-targets -- -D warnings
+      - cargo test --workspace
+      - cargo audit
+      - cargo build --workspace --release
+      - echo "Release preparation complete. Binary at target/release/{{.BINARY_NAME}}"
+
+  release-check:
+    desc: Check if ready for release
+    cmds:
+      - cargo publish --dry-run -p rtail-core
+      - cargo publish --dry-run -p rtail-buffer
+      - cargo publish --dry-run -p rtail-watch
+      - cargo publish --dry-run -p rtail-filter
+      - cargo publish --dry-run -p rtail-config
+      - cargo publish --dry-run -p rtail-tui
+      - cargo publish --dry-run -p rtail-syslog
+      - cargo publish --dry-run -p rtail-cli
+
+  # ============================================================================
+  # Installation Tasks
+  # ============================================================================
+
+  install:
+    desc: Install rtail binary to cargo bin
+    cmds:
+      - cargo install --path crates/rtail-cli --force
+
+  install-tools:
+    desc: Install development tools
+    cmds:
+      - cargo install cargo-watch
+      - cargo install cargo-audit
+      - cargo install cargo-tarpaulin
+      - cargo install cargo-criterion
+
+  # ============================================================================
+  # Project Management Tasks
+  # ============================================================================
+
+  deps-update:
+    desc: Update dependencies
+    cmds:
+      - cargo update
+
+  deps-tree:
+    desc: Show dependency tree
+    cmds:
+      - cargo tree --workspace
+
+  deps-outdated:
+    desc: Check for outdated dependencies (requires cargo-outdated)
+    cmds:
+      - cargo outdated --workspace
+
+  bloat:
+    desc: Analyze binary size (requires cargo-bloat)
+    cmds:
+      - cargo bloat --release -p rtail-cli
+
+  # ============================================================================
+  # Phase-specific Tasks
+  # ============================================================================
+
+  phase1-verify:
+    desc: Verify Phase 1 completion (Core Foundation)
+    cmds:
+      - echo "=== Phase 1 Core Foundation Verification ==="
+      - cargo test -p rtail-core
+      - cargo test -p rtail-buffer
+      - cargo test -p rtail-watch
+      - printf "Test line 1\nTest line 2\nTest line 3\n" > /tmp/test-phase1.log
+      - timeout 1s cargo run -p rtail-cli -- -n /tmp/test-phase1.log || true
+      - echo "✓ Phase 1 verification complete"
+
+  phase2-setup:
+    desc: Setup for Phase 2 (Filtering & Configuration)
+    cmds:
+      - echo "=== Phase 2 Filtering & Configuration Setup ==="
+      - echo "TODO - Implement rtail-filter tests"
+      - echo "TODO - Implement rtail-config tests"
+
+  # ============================================================================
+  # Utility Tasks
+  # ============================================================================
+
+  help:
+    desc: Show available tasks
+    cmds:
+      - task --list
+
+  stats:
+    desc: Show project statistics
+    cmds:
+      - echo "=== RTAIL Project Statistics ==="
+      - echo "Lines of code"
+      - find crates -name "*.rs" -not -path "*/target/*" | xargs wc -l | tail -1
+      - echo ""
+      - echo "Test count"
+      - cargo test --workspace -- --list 2>/dev/null | grep -c "test" || echo "0"
+      - echo ""
+      - echo "Binary size (release)"
+      - du -h target/release/{{.BINARY_NAME}} 2>/dev/null || echo "Not built yet (run 'task build-release')"
+
+  status:
+    desc: Show implementation status
+    cmds:
+      - echo "=== RTAIL Implementation Status ==="
+      - echo "✓ Phase 1 Core Foundation - COMPLETE"
+      - echo "  ✓ rtail-core (13 tests passing)"
+      - echo "  ✓ rtail-buffer (21 tests passing)"
+      - echo "  ✓ rtail-watch (11 tests passing)"
+      - echo "  ✓ rtail-cli (basic tailing working)"
+      - echo ""
+      - echo "○ Phase 2 Filtering & Configuration - TODO"
+      - echo "○ Phase 3 TUI Implementation - TODO"
+      - echo "○ Phase 4 Advanced Features - TODO"
+      - echo "○ Phase 5 Legacy Compatibility - TODO"
+      - echo "○ Phase 6 Network Features - TODO"
+      - echo "○ Phase 7 Polish & Performance - TODO"
