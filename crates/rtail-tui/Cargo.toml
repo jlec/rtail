@@ -1,0 +1,15 @@
+[package]
+name = "rtail-tui"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+rtail-core = { path = "../rtail-core" }
+rtail-buffer = { path = "../rtail-buffer" }
+ratatui = { workspace = true }
+crossterm = { workspace = true }
+tokio = { workspace = true }
+async-trait = { workspace = true }
+thiserror = { workspace = true }
