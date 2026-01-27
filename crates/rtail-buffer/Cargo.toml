@@ -1,0 +1,14 @@
+[package]
+name = "rtail-buffer"
+version.workspace = true
+edition.workspace = true
+authors.workspace = true
+license.workspace = true
+
+[dependencies]
+rtail-core = { path = "../rtail-core" }
+regex = { workspace = true }
+chrono = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
