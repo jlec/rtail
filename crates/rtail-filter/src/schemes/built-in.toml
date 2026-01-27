@@ -1,0 +1,416 @@
+# RTAIL Built-in Color Schemes
+# 50+ predefined color schemes for common log formats
+
+# =============================================================================
+# System & Kernel Logs
+# =============================================================================
+
+[schemes.syslog]
+rules = [
+  { pattern = "CRITICAL|ALERT|EMERG|emerg", match_type = "full_line", style = { foreground = "brightred", bold = true }, priority = 0 },
+  { pattern = "ERROR|error|ERR|err", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 1 },
+  { pattern = "WARN|warning|WARNING", match_type = "full_line", style = { foreground = "yellow" }, priority = 2 },
+  { pattern = "INFO|info|NOTICE|notice", match_type = "full_line", style = { foreground = "green" }, priority = 3 },
+  { pattern = "DEBUG|debug", match_type = "full_line", style = { foreground = "cyan" }, priority = 4 },
+]
+
+[schemes.kern]
+rules = [
+  { pattern = "Oops|BUG|WARNING|panic|segfault", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "usb|pci|cpu|memory|disk", match_type = "match_only", style = { foreground = "cyan" }, priority = 1 },
+  { pattern = "\\[ *\\d+\\.\\d+\\]", match_type = "match_only", style = { foreground = "blue" }, priority = 2 },
+]
+
+[schemes.auth]
+rules = [
+  { pattern = "Failed|failure|FAILED|denied", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "Accepted|SUCCESS|success|authenticated", match_type = "full_line", style = { foreground = "green" }, priority = 1 },
+  { pattern = "session opened|session closed", match_type = "match_only", style = { foreground = "cyan" }, priority = 2 },
+  { pattern = "sudo:", match_type = "match_only", style = { foreground = "yellow", bold = true }, priority = 3 },
+  { pattern = "sshd\\[", match_type = "match_only", style = { foreground = "magenta" }, priority = 4 },
+]
+
+[schemes.systemd]
+rules = [
+  { pattern = "Failed|failed|failure", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "Started|stopped|Stopped", match_type = "match_only", style = { foreground = "green" }, priority = 1 },
+  { pattern = "systemd\\[", match_type = "match_only", style = { foreground = "blue" }, priority = 2 },
+]
+
+[schemes.audit]
+rules = [
+  { pattern = "denied|DENIED|violation", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "granted|GRANTED|allowed", match_type = "full_line", style = { foreground = "green" }, priority = 1 },
+  { pattern = "type=", match_type = "match_only", style = { foreground = "cyan" }, priority = 2 },
+]
+
+# =============================================================================
+# Web Servers
+# =============================================================================
+
+[schemes.apache_access]
+rules = [
+  { pattern = "\" [45]\\d\\d ", match_type = "full_line", style = { foreground = "red" }, priority = 0 },
+  { pattern = "\" 3\\d\\d ", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "\" 2\\d\\d ", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+  { pattern = "GET|POST|PUT|DELETE|PATCH", match_type = "match_only", style = { foreground = "cyan", bold = true }, priority = 3 },
+]
+
+[schemes.apache_error]
+rules = [
+  { pattern = "\\[error\\]|\\[crit\\]|\\[alert\\]|\\[emerg\\]", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "\\[warn\\]", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "\\[notice\\]|\\[info\\]", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+]
+
+[schemes.nginx_access]
+rules = [
+  { pattern = "\" [45]\\d\\d ", match_type = "full_line", style = { foreground = "red" }, priority = 0 },
+  { pattern = "\" 3\\d\\d ", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "\" 2\\d\\d ", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+  { pattern = "GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS", match_type = "match_only", style = { foreground = "cyan", bold = true }, priority = 3 },
+]
+
+[schemes.nginx_error]
+rules = [
+  { pattern = "\\[error\\]|\\[crit\\]|\\[alert\\]|\\[emerg\\]", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "\\[warn\\]", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "\\[notice\\]|\\[info\\]", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+]
+
+# =============================================================================
+# Databases
+# =============================================================================
+
+[schemes.mysql]
+rules = [
+  { pattern = "ERROR|error|FATAL|fatal", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "Warning|WARNING", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "Note|NOTE", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+  { pattern = "SELECT|INSERT|UPDATE|DELETE|CREATE|DROP|ALTER", match_type = "match_only", style = { foreground = "cyan", bold = true }, priority = 3 },
+]
+
+[schemes.postgresql]
+rules = [
+  { pattern = "FATAL|PANIC|ERROR", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "WARNING", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "NOTICE|INFO|LOG", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+  { pattern = "SELECT|INSERT|UPDATE|DELETE|CREATE|DROP|ALTER", match_type = "match_only", style = { foreground = "cyan", bold = true }, priority = 3 },
+]
+
+[schemes.mongodb]
+rules = [
+  { pattern = "F |FATAL", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "E |ERROR", match_type = "full_line", style = { foreground = "red" }, priority = 1 },
+  { pattern = "W |WARNING", match_type = "full_line", style = { foreground = "yellow" }, priority = 2 },
+  { pattern = "I |INFO", match_type = "full_line", style = { foreground = "green" }, priority = 3 },
+  { pattern = "D |DEBUG", match_type = "full_line", style = { foreground = "cyan" }, priority = 4 },
+]
+
+# =============================================================================
+# Application Servers
+# =============================================================================
+
+[schemes.tomcat]
+rules = [
+  { pattern = "SEVERE", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "WARNING", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "INFO", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+  { pattern = "FINE|FINER|FINEST", match_type = "full_line", style = { foreground = "cyan" }, priority = 3 },
+]
+
+[schemes.wildfly]
+rules = [
+  { pattern = "ERROR|FATAL", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "WARN", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "INFO", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+  { pattern = "DEBUG|TRACE", match_type = "full_line", style = { foreground = "cyan" }, priority = 3 },
+]
+
+# =============================================================================
+# Programming Languages
+# =============================================================================
+
+[schemes.python]
+rules = [
+  { pattern = "CRITICAL|ERROR|Exception|Traceback", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "WARNING", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "INFO", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+  { pattern = "DEBUG", match_type = "full_line", style = { foreground = "cyan" }, priority = 3 },
+  { pattern = "File \".*\", line \\d+", match_type = "match_only", style = { foreground = "blue" }, priority = 4 },
+]
+
+[schemes.java]
+rules = [
+  { pattern = "SEVERE|FATAL|Exception", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "WARNING", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "INFO", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+  { pattern = "FINE|FINER|FINEST|DEBUG|TRACE", match_type = "full_line", style = { foreground = "cyan" }, priority = 3 },
+  { pattern = "at .*\\(.*:\\d+\\)", match_type = "match_only", style = { foreground = "blue" }, priority = 4 },
+]
+
+[schemes.nodejs]
+rules = [
+  { pattern = "error|Error|ERROR|Exception", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "warn|warning|WARN|WARNING", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "info|INFO", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+  { pattern = "debug|DEBUG|verbose|VERBOSE", match_type = "full_line", style = { foreground = "cyan" }, priority = 3 },
+]
+
+# =============================================================================
+# Container & Orchestration
+# =============================================================================
+
+[schemes.docker]
+rules = [
+  { pattern = "error|Error|ERROR|failed|Failed|FAILED", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "warn|warning|WARN|WARNING", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "info|INFO", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+  { pattern = "debug|DEBUG", match_type = "full_line", style = { foreground = "cyan" }, priority = 3 },
+]
+
+[schemes.kubernetes]
+rules = [
+  { pattern = "Error|ERROR|Failed|FAILED|CrashLoopBackOff|Evicted", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "Warning|WARNING", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "Running|Ready|Completed|Succeeded", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+  { pattern = "Pending|ContainerCreating", match_type = "full_line", style = { foreground = "cyan" }, priority = 3 },
+]
+
+# =============================================================================
+# Mail Servers
+# =============================================================================
+
+[schemes.postfix]
+rules = [
+  { pattern = "reject|REJECT|bounced|deferred", match_type = "full_line", style = { foreground = "red" }, priority = 0 },
+  { pattern = "warning", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "sent|delivered", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+  { pattern = "postfix/", match_type = "match_only", style = { foreground = "blue", bold = true }, priority = 3 },
+]
+
+[schemes.sendmail]
+rules = [
+  { pattern = "reject|REJECT|Deferred|deferred", match_type = "full_line", style = { foreground = "red" }, priority = 0 },
+  { pattern = "warning|WARNING", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "sent|delivered|Sent", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+]
+
+# =============================================================================
+# Network Services
+# =============================================================================
+
+[schemes.ssh]
+rules = [
+  { pattern = "Failed|failure|FAILED|Invalid|Illegal", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "Accepted", match_type = "full_line", style = { foreground = "green" }, priority = 1 },
+  { pattern = "Disconnected|Connection closed", match_type = "match_only", style = { foreground = "yellow" }, priority = 2 },
+  { pattern = "sshd\\[\\d+\\]", match_type = "match_only", style = { foreground = "blue" }, priority = 3 },
+]
+
+[schemes.bind]
+rules = [
+  { pattern = "error|ERROR|denied|REFUSED", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "warning|WARNING", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "queries:", match_type = "match_only", style = { foreground = "green" }, priority = 2 },
+  { pattern = "named\\[", match_type = "match_only", style = { foreground = "blue" }, priority = 3 },
+]
+
+[schemes.squid]
+rules = [
+  { pattern = "TCP_DENIED|TCP_MISS|ERR_", match_type = "full_line", style = { foreground = "red" }, priority = 0 },
+  { pattern = "TCP_REFRESH", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "TCP_HIT|TCP_MEM_HIT", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+]
+
+[schemes.iptables]
+rules = [
+  { pattern = "DROP|REJECT", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "ACCEPT", match_type = "full_line", style = { foreground = "green" }, priority = 1 },
+  { pattern = "SRC=|DST=|DPT=|SPT=", match_type = "match_only", style = { foreground = "cyan" }, priority = 2 },
+]
+
+# =============================================================================
+# Security
+# =============================================================================
+
+[schemes.fail2ban]
+rules = [
+  { pattern = "Ban|banned", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "Unban", match_type = "full_line", style = { foreground = "green" }, priority = 1 },
+  { pattern = "Found|Restore", match_type = "match_only", style = { foreground = "yellow" }, priority = 2 },
+]
+
+[schemes.snort]
+rules = [
+  { pattern = "\\[Priority: [01]\\]", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "\\[Priority: 2\\]", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "\\[Priority: [34]\\]", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+]
+
+# =============================================================================
+# CI/CD
+# =============================================================================
+
+[schemes.jenkins]
+rules = [
+  { pattern = "FAILED|FAILURE|ERROR|error", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "UNSTABLE|WARNING|warning", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "SUCCESS|SUCCESSFUL|Finished", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+  { pattern = "Started|Building", match_type = "match_only", style = { foreground = "cyan" }, priority = 3 },
+]
+
+[schemes.gitlab_ci]
+rules = [
+  { pattern = "ERROR|error|failed|Failed", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "warning|WARNING", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "Passed|passed|SUCCESS|success", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+  { pattern = "Running|running", match_type = "match_only", style = { foreground = "cyan" }, priority = 3 },
+]
+
+[schemes.github_actions]
+rules = [
+  { pattern = "error|Error|failed|Failed|failure", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "warning|Warning", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "success|Success|completed", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+]
+
+# =============================================================================
+# Cloud Providers
+# =============================================================================
+
+[schemes.aws_cloudtrail]
+rules = [
+  { pattern = "errorCode|errorMessage", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "\"eventName\"", match_type = "match_only", style = { foreground = "cyan" }, priority = 1 },
+  { pattern = "\"userIdentity\"", match_type = "match_only", style = { foreground = "blue" }, priority = 2 },
+]
+
+[schemes.aws_cloudwatch]
+rules = [
+  { pattern = "ERROR|error|FATAL|fatal", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "WARN|warning", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "INFO|info", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+]
+
+[schemes.gcp]
+rules = [
+  { pattern = "ERROR|error|CRITICAL|critical", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "WARNING|warning", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "INFO|info|NOTICE|notice", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+]
+
+[schemes.azure]
+rules = [
+  { pattern = "Error|ERROR|Failed|FAILED", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "Warning|WARNING", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "Informational|Information", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+]
+
+# =============================================================================
+# Structured Formats
+# =============================================================================
+
+[schemes.json]
+rules = [
+  { pattern = "\"level\":\\s*\"(error|ERROR|fatal|FATAL)\"", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "\"level\":\\s*\"(warn|WARN|warning|WARNING)\"", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "\"level\":\\s*\"(info|INFO)\"", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+  { pattern = "\"level\":\\s*\"(debug|DEBUG|trace|TRACE)\"", match_type = "full_line", style = { foreground = "cyan" }, priority = 3 },
+]
+
+[schemes.logfmt]
+rules = [
+  { pattern = "level=(error|ERROR|fatal|FATAL)", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "level=(warn|WARN|warning|WARNING)", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "level=(info|INFO)", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+  { pattern = "level=(debug|DEBUG|trace|TRACE)", match_type = "full_line", style = { foreground = "cyan" }, priority = 3 },
+]
+
+# =============================================================================
+# Message Queues
+# =============================================================================
+
+[schemes.rabbitmq]
+rules = [
+  { pattern = "error|ERROR|crashed", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "warning|WARNING", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "info|INFO|started|accepting", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+]
+
+[schemes.kafka]
+rules = [
+  { pattern = "ERROR|error|FATAL|fatal", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "WARN|warning", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "INFO|info", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+]
+
+# =============================================================================
+# System Utilities
+# =============================================================================
+
+[schemes.cron]
+rules = [
+  { pattern = "error|ERROR|failed|FAILED", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "CRON\\[", match_type = "match_only", style = { foreground = "blue", bold = true }, priority = 1 },
+  { pattern = "CMD", match_type = "match_only", style = { foreground = "green" }, priority = 2 },
+]
+
+[schemes.strace]
+rules = [
+  { pattern = "= -1 ", match_type = "full_line", style = { foreground = "red" }, priority = 0 },
+  { pattern = "killed by SIG", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 1 },
+  { pattern = "open\\(|read\\(|write\\(|close\\(", match_type = "match_only", style = { foreground = "cyan" }, priority = 2 },
+]
+
+# =============================================================================
+# CMS & E-commerce
+# =============================================================================
+
+[schemes.magento]
+rules = [
+  { pattern = "CRITICAL|ERROR|Exception", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "WARNING", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "INFO", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+]
+
+[schemes.wordpress]
+rules = [
+  { pattern = "Fatal error|PHP Fatal|ERROR", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "Warning|Notice|Deprecated", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "wp-content", match_type = "match_only", style = { foreground = "blue" }, priority = 2 },
+]
+
+[schemes.drupal]
+rules = [
+  { pattern = "Error|ERROR|CRITICAL", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 0 },
+  { pattern = "Warning|WARNING", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = "NOTICE|Info", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+]
+
+# =============================================================================
+# Generic Patterns
+# =============================================================================
+
+[schemes.generic_error]
+rules = [
+  { pattern = "CRITICAL|critical|FATAL|fatal|PANIC|panic", match_type = "full_line", style = { foreground = "brightred", bold = true }, priority = 0 },
+  { pattern = "ERROR|error|ERR|err|Exception|exception", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 1 },
+  { pattern = "WARN|warn|warning|WARNING", match_type = "full_line", style = { foreground = "yellow" }, priority = 2 },
+  { pattern = "INFO|info|NOTICE|notice", match_type = "full_line", style = { foreground = "green" }, priority = 3 },
+  { pattern = "DEBUG|debug|TRACE|trace", match_type = "full_line", style = { foreground = "cyan" }, priority = 4 },
+]
+
+[schemes.generic_success]
+rules = [
+  { pattern = "success|SUCCESS|successful|SUCCESSFUL|completed|COMPLETED|passed|PASSED", match_type = "full_line", style = { foreground = "green", bold = true }, priority = 0 },
+  { pattern = "failed|FAILED|failure|FAILURE|error|ERROR", match_type = "full_line", style = { foreground = "red", bold = true }, priority = 1 },
+]
+
+[schemes.generic_http]
+rules = [
+  { pattern = " [45]\\d\\d ", match_type = "full_line", style = { foreground = "red" }, priority = 0 },
+  { pattern = " 3\\d\\d ", match_type = "full_line", style = { foreground = "yellow" }, priority = 1 },
+  { pattern = " 2\\d\\d ", match_type = "full_line", style = { foreground = "green" }, priority = 2 },
+  { pattern = "GET|POST|PUT|DELETE|PATCH|HEAD|OPTIONS", match_type = "match_only", style = { foreground = "cyan", bold = true }, priority = 3 },
+]

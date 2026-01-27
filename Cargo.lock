@@ -1443,6 +1443,7 @@ dependencies = [
  "rtail-core",
  "serde",
  "thiserror 1.0.69",
+ "toml",
 ]
 
 [[package]]
