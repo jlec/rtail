@@ -4,8 +4,8 @@
 
 #![warn(clippy::all)]
 
-use rtail_core::{LogLine, SourceId};
 use regex::Regex;
+use rtail_core::{LogLine, SourceId};
 use std::collections::VecDeque;
 use std::sync::{Arc, RwLock};
 

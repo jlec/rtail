@@ -150,21 +150,21 @@ pub enum SourceError {
     #[error("File not found: {path}")]
     FileNotFound {
         /// File path
-        path: PathBuf
+        path: PathBuf,
     },
 
     /// Permission denied
     #[error("Permission denied: {path}")]
     PermissionDenied {
         /// File path
-        path: PathBuf
+        path: PathBuf,
     },
 
     /// Command failed
     #[error("Command failed with exit code {code}")]
     CommandFailed {
         /// Exit code
-        code: i32
+        code: i32,
     },
 
     /// Parse error
