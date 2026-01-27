@@ -275,6 +275,7 @@ tasks:
 
   phase2-setup:
     desc: Setup for Phase 2 (Filtering & Configuration)
+    silent: true
     cmds:
       - cmd: |
           cat << EOF
@@ -294,6 +295,7 @@ tasks:
 
   stats:
     desc: Show project statistics
+    silent: true
     cmds:
       - cmd: |
           cat << EOF
@@ -310,6 +312,7 @@ tasks:
 
   status:
     desc: Show implementation status
+    silent: true
     cmds:
       - cmd: |
           cat << EOF
