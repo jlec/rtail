@@ -1405,7 +1405,9 @@ dependencies = [
  "anyhow",
  "clap",
  "rtail-buffer",
+ "rtail-config",
  "rtail-core",
+ "rtail-filter",
  "rtail-watch",
  "tokio",
 ]
