@@ -4,6 +4,8 @@
 
 #![warn(clippy::all)]
 
+pub mod schemes;
+
 use regex::{Regex, RegexSet};
 use rtail_core::LogLine;
 use serde::{Deserialize, Serialize};

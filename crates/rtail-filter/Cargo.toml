@@ -10,6 +10,7 @@ rtail-core = { path = "../rtail-core" }
 regex = { workspace = true }
 serde = { workspace = true }
 thiserror = { workspace = true }
+toml = { workspace = true }
 
 [dev-dependencies]
 proptest = { workspace = true }
