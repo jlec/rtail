@@ -1,0 +1,65 @@
+[workspace]
+resolver = "2"
+members = [
+  "crates/rtail-buffer",
+  "crates/rtail-cli",
+  "crates/rtail-config",
+  "crates/rtail-core",
+  "crates/rtail-filter",
+  "crates/rtail-syslog",
+  "crates/rtail-tui",
+  "crates/rtail-watch",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+homepage = "https://github.com/jlec/rtail"
+repository = "https://github.com/jlec/rtail"
+license = "Apache-2.0"
+keywords = ["log", "monitoring", "multitail", "tail", "terminal"]
+categories = ["command-line-utilities", "development-tools"]
+
+[workspace.dependencies]
+anyhow = "1.0"
+# Async trait support
+async-trait = "0.1"
+# Time handling
+chrono = "0.4"
+# CLI
+clap = { version = "4.4", features = ["derive"] }
+criterion = "0.5"
+crossterm = "0.27"
+# File watching
+notify = "6.1"
+# Testing
+proptest = "1.4"
+# TUI
+ratatui = "0.25"
+# Regex
+regex = "1.10"
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+tempfile = "3.8"
+# Error handling
+thiserror = "1.0"
+# Core async runtime
+tokio = { version = "1.35", features = ["full"] }
+tokio-util = "0.7"
+toml = "0.8"
+# Logging
+tracing = "0.1"
+tracing-subscriber = "0.3"
+
+[workspace.metadata]
+# Workspace-level metadata: authors (workspace.package.authors is deprecated)
+authors = ["Justin Lecher <justin@jlec.de>"]
+
+[profile.bench]
+inherits = "release"
+
+[profile.release]
+opt-level = 3
+strip = true
+lto = true
+codegen-units = 1
