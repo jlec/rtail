@@ -117,13 +117,12 @@ impl FileWatcher {
             }
         });
 
-        let mut watcher = notify::recommended_watcher(notify_tx).map_err(|e| {
-            SourceError::Io(std::io::Error::new(std::io::ErrorKind::Other, e))
-        })?;
+        let mut watcher = notify::recommended_watcher(notify_tx)
+            .map_err(|e| SourceError::Io(std::io::Error::other(e)))?;
 
         watcher
             .watch(path, RecursiveMode::NonRecursive)
-            .map_err(|e| SourceError::Io(std::io::Error::new(std::io::ErrorKind::Other, e)))?;
+            .map_err(|e| SourceError::Io(std::io::Error::other(e)))?;
 
         let source_metadata = SourceMetadata {
             name: path
@@ -238,7 +237,10 @@ mod tests {
     async fn test_file_not_found() {
         let result = FileWatcher::new("/nonexistent/file.log").await;
         assert!(result.is_err());
-        assert!(matches!(result.unwrap_err(), SourceError::FileNotFound { .. }));
+        assert!(matches!(
+            result.unwrap_err(),
+            SourceError::FileNotFound { .. }
+        ));
     }
 
     #[tokio::test]
@@ -368,8 +370,8 @@ mod tests {
 
         // Should be able to read after resume
         let line = watcher.next_line().await.unwrap();
-        if line.is_some() {
-            assert_eq!(line.unwrap().content, "line 2");
+        if let Some(line) = line {
+            assert_eq!(line.content, "line 2");
         }
     }
 
@@ -400,8 +402,11 @@ mod tests {
             ..Default::default()
         };
 
-        let mut watcher: Box<dyn LineSource> =
-            Box::new(FileWatcher::with_config(temp_file.path(), config).await.unwrap());
+        let mut watcher: Box<dyn LineSource> = Box::new(
+            FileWatcher::with_config(temp_file.path(), config)
+                .await
+                .unwrap(),
+        );
 
         let line = watcher.next_line().await.unwrap();
         assert!(line.is_some());

@@ -13,7 +13,8 @@ members = [
 
 [workspace.package]
 version = "0.1.0"
-edition = "2024"
+edition = "2021"
+authors = ["Justin Lecher <justin@jlec.de>"]
 homepage = "https://github.com/jlec/rtail"
 repository = "https://github.com/jlec/rtail"
 license = "Apache-2.0"
