@@ -20,6 +20,9 @@ pub struct Window {
 
     /// Whether this window is visible
     pub visible: bool,
+
+    /// Whether this window is paused (not accepting new lines)
+    pub paused: bool,
 }
 
 impl Window {
@@ -32,6 +35,7 @@ impl Window {
             scroll_offset: 0,
             auto_scroll: true,
             visible: true,
+            paused: false,
         }
     }
 }
@@ -55,5 +59,6 @@ mod tests {
         assert_eq!(window.scroll_offset, 0);
         assert!(window.auto_scroll);
         assert!(window.visible);
+        assert!(!window.paused);
     }
 }
