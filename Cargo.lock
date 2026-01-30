@@ -1463,11 +1463,16 @@ dependencies = [
 name = "rtail-tui"
 version = "0.1.0"
 dependencies = [
+ "anyhow",
  "async-trait",
+ "chrono",
  "crossterm 0.27.0",
  "ratatui",
  "rtail-buffer",
+ "rtail-config",
  "rtail-core",
+ "rtail-filter",
+ "tempfile",
  "thiserror 1.0.69",
  "tokio",
 ]
