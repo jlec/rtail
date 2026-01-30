@@ -8,10 +8,12 @@ pub mod app;
 pub mod layout;
 pub mod input;
 pub mod render;
+pub mod scrollback;
 pub mod window;
 
 pub use app::App;
 pub use layout::{Layout, WindowPosition};
+pub use scrollback::ScrollbackState;
 pub use window::Window;
 
 use thiserror::Error;
