@@ -10,11 +10,13 @@ pub mod input;
 pub mod render;
 pub mod scrollback;
 pub mod window;
+pub mod window_manager;
 
 pub use app::App;
 pub use layout::{Layout, WindowPosition};
 pub use scrollback::ScrollbackState;
 pub use window::Window;
+pub use window_manager::WindowManagementState;
 
 use thiserror::Error;
 
