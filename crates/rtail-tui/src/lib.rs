@@ -5,6 +5,7 @@
 #![warn(clippy::all)]
 
 pub mod app;
+pub mod event_loop;
 pub mod layout;
 pub mod input;
 pub mod render;
@@ -13,6 +14,7 @@ pub mod window;
 pub mod window_manager;
 
 pub use app::App;
+pub use event_loop::{EventLoop, EventLoopConfig};
 pub use layout::{Layout, WindowPosition};
 pub use scrollback::ScrollbackState;
 pub use window::Window;
