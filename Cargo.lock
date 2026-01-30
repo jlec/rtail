@@ -1420,7 +1420,7 @@ dependencies = [
  "rtail-core",
  "serde",
  "tempfile",
- "thiserror 1.0.69",
+ "thiserror 2.0.18",
  "toml",
 ]
 
@@ -1432,7 +1432,7 @@ dependencies = [
  "async-trait",
  "chrono",
  "serde",
- "thiserror 1.0.69",
+ "thiserror 2.0.18",
  "tokio",
 ]
 
@@ -1444,7 +1444,7 @@ dependencies = [
  "regex",
  "rtail-core",
  "serde",
- "thiserror 1.0.69",
+ "thiserror 2.0.18",
  "toml",
 ]
 
@@ -1455,7 +1455,7 @@ dependencies = [
  "async-trait",
  "chrono",
  "rtail-core",
- "thiserror 1.0.69",
+ "thiserror 2.0.18",
  "tokio",
 ]
 
@@ -1473,7 +1473,7 @@ dependencies = [
  "rtail-core",
  "rtail-filter",
  "tempfile",
- "thiserror 1.0.69",
+ "thiserror 2.0.18",
  "tokio",
 ]
 
@@ -1486,7 +1486,7 @@ dependencies = [
  "notify",
  "rtail-core",
  "tempfile",
- "thiserror 1.0.69",
+ "thiserror 2.0.18",
  "tokio",
 ]
 
