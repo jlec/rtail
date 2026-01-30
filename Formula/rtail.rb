@@ -7,16 +7,16 @@ class Rtail < Formula
   on_macos do
     if Hardware::CPU.arm?
       url "https://github.com/jlec/rtail/releases/download/v0.1.0/rtail-0.1.0-aarch64-apple-darwin.tar.gz"
-      sha256 "PLACEHOLDER_ARM_SHA256" # aarch64
+      sha256 "42288abb59e542d9ec7d80aa7ccd3203afa5cef1344663bf540d899a08aab542" # aarch64
     else
       url "https://github.com/jlec/rtail/releases/download/v0.1.0/rtail-0.1.0-x86_64-apple-darwin.tar.gz"
-      sha256 "PLACEHOLDER_INTEL_SHA256" # x86_64
+      sha256 "83b428fa23cc84090107567f2d9544d8623a21036f9725411f5101a5ccd01007" # x86_64
     end
   end
 
   on_linux do
     url "https://github.com/jlec/rtail/releases/download/v0.1.0/rtail-0.1.0-x86_64-unknown-linux-musl.tar.gz"
-    sha256 "PLACEHOLDER_LINUX_SHA256"
+    sha256 "e47f4a75034ca3b905a7faf5311786a111c64783e144ac7eeefe47ce9f3858bd"
   end
 
   def install
