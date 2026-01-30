@@ -121,16 +121,9 @@ fn handle_swap_window_mode(app: &mut App, key: KeyEvent) -> Result<()> {
     Ok(())
 }
 
-/// Handle keys in scrollback mode (stub for now)
+/// Handle keys in scrollback mode
 fn handle_scrollback_mode(app: &mut App, key: KeyEvent) -> Result<()> {
-    match key.code {
-        KeyCode::Esc | KeyCode::Char('q') => {
-            app.mode = InteractionMode::Normal;
-        }
-        // TODO: Implement scrollback navigation
-        _ => {}
-    }
-    Ok(())
+    crate::scrollback::handle_scrollback_key(app, key)
 }
 
 /// Handle keys in search mode (stub for now)
