@@ -8,8 +8,18 @@ license.workspace = true
 [dependencies]
 rtail-core = { path = "../rtail-core" }
 rtail-buffer = { path = "../rtail-buffer" }
+rtail-filter = { path = "../rtail-filter" }
+rtail-config = { path = "../rtail-config" }
 ratatui = { workspace = true }
 crossterm = { workspace = true }
 tokio = { workspace = true }
 async-trait = { workspace = true }
 thiserror = { workspace = true }
+anyhow = "1.0"
+
+[dev-dependencies]
+tempfile = "3.14"
+chrono = "0.4"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
