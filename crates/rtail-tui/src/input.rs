@@ -97,28 +97,14 @@ fn handle_add_window_mode(app: &mut App, key: KeyEvent) -> Result<()> {
     Ok(())
 }
 
-/// Handle keys in delete window mode (stub for now)
+/// Handle keys in delete window mode
 fn handle_delete_window_mode(app: &mut App, key: KeyEvent) -> Result<()> {
-    match key.code {
-        KeyCode::Esc | KeyCode::Char('n') => {
-            app.mode = InteractionMode::Normal;
-        }
-        // TODO: Implement window deletion
-        _ => {}
-    }
-    Ok(())
+    crate::window_manager::handle_delete_window_key(app, key)
 }
 
-/// Handle keys in swap window mode (stub for now)
+/// Handle keys in swap window mode
 fn handle_swap_window_mode(app: &mut App, key: KeyEvent) -> Result<()> {
-    match key.code {
-        KeyCode::Esc => {
-            app.mode = InteractionMode::Normal;
-        }
-        // TODO: Implement window swapping
-        _ => {}
-    }
-    Ok(())
+    crate::window_manager::handle_swap_window_key(app, key)
 }
 
 /// Handle keys in scrollback mode
