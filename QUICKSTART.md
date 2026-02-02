@@ -6,7 +6,7 @@
 
 ```bash
 # Add the tap
-brew tap jlec/rtail https://github.com/jlec/rtail
+brew tap jlec/rtail
 
 # Install rtail
 brew install rtail
@@ -107,9 +107,8 @@ Once GitHub Actions completes:
    - Includes release notes from CHANGELOG
 
 4. **Homebrew Formula**:
-   - Auto-updates `Formula/rtail.rb` with new version
-   - Updates SHA256 checksums
-   - Commits and pushes to main branch
+   - Formula maintained in separate repository: https://github.com/jlec/homebrew-rtail
+   - Must be updated manually after release (see RELEASING.md)
 
 ### Manual Steps Required
 
@@ -196,14 +195,16 @@ rtail/
 ├── .github/
 │   └── workflows/
 │       └── release.yml          # CI/CD for releases
-├── Formula/
-│   └── rtail.rb                 # Homebrew formula
 ├── scripts/
 │   └── release.sh               # Release automation
 ├── CHANGELOG.md                 # Version history
 ├── RELEASING.md                 # Detailed release guide
 ├── INSTALL.md                   # Installation details
 └── README.md                    # Project overview
+
+homebrew-rtail/                  # Separate tap repository
+└── Formula/
+    └── rtail.rb                 # Homebrew formula
 ```
 
 ---
@@ -221,11 +222,11 @@ cargo build --release
 cargo test --workspace
 
 # Install from Homebrew (after release)
-brew tap jlec/rtail https://github.com/jlec/rtail
+brew tap jlec/rtail
 brew install rtail
 
-# Update Homebrew formula (automatic in CI)
-# Manual: Edit Formula/rtail.rb, update version and sha256
+# Update Homebrew formula (in separate homebrew-rtail repo)
+# See RELEASING.md for instructions
 
 # Check binary size
 ls -lh target/release/rtail

@@ -8,7 +8,7 @@ Complete installation instructions for rtail across different platforms.
 
 ```bash
 # Add the rtail tap
-brew tap jlec/rtail https://github.com/jlec/rtail
+brew tap jlec/rtail
 
 # Install rtail
 brew install rtail

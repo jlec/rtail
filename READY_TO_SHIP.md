@@ -22,7 +22,7 @@ git push origin main
 # Visit: https://github.com/jlec/rtail/actions
 
 # 4. Install via Homebrew!
-brew tap jlec/rtail https://github.com/jlec/rtail
+brew tap jlec/rtail
 brew install rtail
 ```
 
@@ -60,10 +60,8 @@ rtail --version
    - Uploads 3 tarballs
    - Includes SHA256 checksums
    - Adds release notes from CHANGELOG
-4. **Updates Homebrew formula**:
-   - Replaces placeholders with real SHA256s
-   - Commits to main branch
-   - Users can now `brew install rtail`
+
+**Note:** Homebrew formula is maintained in a separate repository: https://github.com/jlec/homebrew-rtail
 
 ### Manual (just run the script)
 
@@ -93,13 +91,13 @@ rtail --version
 - Cross-platform compilation (3 targets)
 - Automated release creation
 - SHA256 checksum generation
-- Homebrew formula auto-update
 
-### 2. Homebrew Formula (`Formula/rtail.rb`)
+### 2. Homebrew Tap (separate repo: `homebrew-rtail`)
 - Multi-architecture support
 - Auto-detects Intel vs Apple Silicon
 - Includes installation tests
 - Professional package definition
+- Repository: https://github.com/jlec/homebrew-rtail
 
 ### 3. Release Script (`scripts/release.sh`)
 - One command releases
@@ -123,7 +121,7 @@ rtail --version
 
 ```bash
 # Two simple commands
-brew tap jlec/rtail https://github.com/jlec/rtail
+brew tap jlec/rtail
 brew install rtail
 
 # Done! Ready to use
@@ -227,7 +225,7 @@ git push origin main
 # 3. Wait ~5 minutes for GitHub Actions
 
 # 4. Install!
-brew tap jlec/rtail https://github.com/jlec/rtail
+brew tap jlec/rtail
 brew install rtail
 rtail --version  # Should show: rtail 0.1.0
 ```

@@ -75,13 +75,36 @@ Once the tag is pushed, GitHub Actions will:
    - Linux x86_64-musl (static binary)
 3. **Generate SHA256 checksums** for verification
 4. **Upload artifacts** to GitHub release
-5. **Update Homebrew formula** with new version and checksums
 
 Monitor at: https://github.com/jlec/rtail/actions
 
-### 4. Verify Release
+**Note:** Homebrew formula must be updated separately (see Step 4)
 
-Once GitHub Actions completes:
+### 4. Update Homebrew Formula
+
+After GitHub Actions completes and binaries are published, update the Homebrew tap:
+
+```bash
+cd ../homebrew-rtail
+
+# Get the new version and checksums
+VERSION="0.2.0"  # Your new version
+curl -L "https://github.com/jlec/rtail/releases/download/v${VERSION}/rtail-${VERSION}-x86_64-apple-darwin.tar.gz.sha256"
+curl -L "https://github.com/jlec/rtail/releases/download/v${VERSION}/rtail-${VERSION}-aarch64-apple-darwin.tar.gz.sha256"
+curl -L "https://github.com/jlec/rtail/releases/download/v${VERSION}/rtail-${VERSION}-x86_64-unknown-linux-musl.tar.gz.sha256"
+
+# Update Formula/rtail.rb with new version and checksums
+# Edit the file manually or use sed
+
+# Commit and push
+git add Formula/rtail.rb
+git commit -m "chore: update formula to v${VERSION}"
+git push origin main
+```
+
+### 5. Verify Release
+
+Once Homebrew formula is updated:
 
 1. **Check release page** - https://github.com/jlec/rtail/releases
    - Verify all artifacts uploaded
@@ -118,7 +141,7 @@ Once GitHub Actions completes:
    rtail --help    # Should show help
    ```
 
-### 5. Publish Release Notes
+### 6. Publish Release Notes
 
 Edit the GitHub release to add:
 - High-level summary
@@ -167,19 +190,30 @@ shasum -a 256 rtail-${VERSION}-x86_64-unknown-linux-musl.tar.gz > rtail-${VERSIO
 4. Write release notes
 5. Publish release
 
-### Update Homebrew Formula Manually
+### Update Homebrew Formula in Tap Repository
 
 ```bash
-# Update Formula/rtail.rb with new version and checksums
+# Navigate to homebrew-rtail repository
+cd ../homebrew-rtail
+
+# Get checksums from GitHub release
 VERSION="0.2.0"
+curl -L "https://github.com/jlec/rtail/releases/download/v${VERSION}/rtail-${VERSION}-x86_64-apple-darwin.tar.gz" -o intel.tar.gz
+curl -L "https://github.com/jlec/rtail/releases/download/v${VERSION}/rtail-${VERSION}-aarch64-apple-darwin.tar.gz" -o arm.tar.gz
+curl -L "https://github.com/jlec/rtail/releases/download/v${VERSION}/rtail-${VERSION}-x86_64-unknown-linux-musl.tar.gz" -o linux.tar.gz
 
-# Get checksums from .sha256 files
-INTEL_SHA=$(cat rtail-${VERSION}-x86_64-apple-darwin.tar.gz.sha256 | awk '{print $1}')
-ARM_SHA=$(cat rtail-${VERSION}-aarch64-apple-darwin.tar.gz.sha256 | awk '{print $1}')
+INTEL_SHA=$(shasum -a 256 intel.tar.gz | awk '{print $1}')
+ARM_SHA=$(shasum -a 256 arm.tar.gz | awk '{print $1}')
+LINUX_SHA=$(shasum -a 256 linux.tar.gz | awk '{print $1}')
 
-# Update Formula/rtail.rb
+# Update Formula/rtail.rb with version and checksums
 sed -i '' "s/version \".*\"/version \"${VERSION}\"/" Formula/rtail.rb
-# Update URLs and checksums...
+sed -i '' "s|download/v.*/rtail-.*-x86_64-apple-darwin.tar.gz|download/v${VERSION}/rtail-${VERSION}-x86_64-apple-darwin.tar.gz|" Formula/rtail.rb
+sed -i '' "s/sha256 \".*\" # x86_64/sha256 \"${INTEL_SHA}\" # x86_64/" Formula/rtail.rb
+sed -i '' "s|download/v.*/rtail-.*-aarch64-apple-darwin.tar.gz|download/v${VERSION}/rtail-${VERSION}-aarch64-apple-darwin.tar.gz|" Formula/rtail.rb
+sed -i '' "s/sha256 \".*\" # aarch64/sha256 \"${ARM_SHA}\" # aarch64/" Formula/rtail.rb
+sed -i '' "s|download/v.*/rtail-.*-x86_64-unknown-linux-musl.tar.gz|download/v${VERSION}/rtail-${VERSION}-x86_64-unknown-linux-musl.tar.gz|" Formula/rtail.rb
+sed -i '' "/on_linux/,/end/ s/sha256 \".*\"/sha256 \"${LINUX_SHA}\"/" Formula/rtail.rb
 
 # Commit and push
 git add Formula/rtail.rb

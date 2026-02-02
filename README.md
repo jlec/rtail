@@ -24,7 +24,7 @@ Modern, high-performance log monitoring tool with advanced filtering and beautif
 #### macOS (Homebrew)
 
 ```bash
-brew tap jlec/rtail https://github.com/jlec/rtail
+brew tap jlec/rtail
 brew install rtail
 ```
 

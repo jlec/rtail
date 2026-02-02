@@ -1,9 +1,11 @@
+---
 name: Release
 
+# yamllint disable rule:truthy
 on:
   push:
     tags:
-      - 'v*'
+      - "v*"
 
 permissions:
   contents: write
@@ -117,44 +119,3 @@ jobs:
           asset_name: ${{ matrix.asset_name }}.sha256
           asset_content_type: text/plain
 
-  update-homebrew-formula:
-    name: Update Homebrew Formula
-    needs: [create-release, build]
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-        with:
-          ref: main
-
-      - name: Get version
-        id: version
-        run: echo "version=${GITHUB_REF#refs/tags/v}" >> "$GITHUB_OUTPUT"
-
-      - name: Download release assets for checksums
-        run: |
-          VERSION=${{ steps.version.outputs.version }}
-          curl -L -o intel.tar.gz "https://github.com/jlec/rtail/releases/download/v${VERSION}/rtail-${VERSION}-x86_64-apple-darwin.tar.gz"
-          curl -L -o arm.tar.gz "https://github.com/jlec/rtail/releases/download/v${VERSION}/rtail-${VERSION}-aarch64-apple-darwin.tar.gz"
-          INTEL_SHA=$(shasum -a 256 intel.tar.gz | awk '{print $1}')
-          ARM_SHA=$(shasum -a 256 arm.tar.gz | awk '{print $1}')
-          echo "intel_sha=${INTEL_SHA}" >> "$GITHUB_OUTPUT"
-          echo "arm_sha=${ARM_SHA}" >> "$GITHUB_OUTPUT"
-        id: checksums
-
-      - name: Update Homebrew formula
-        run: |
-          VERSION=${{ steps.version.outputs.version }}
-          sed -i "s/version \".*\"/version \"${VERSION}\"/" Formula/rtail.rb
-          sed -i "s/url \".*x86_64-apple-darwin.tar.gz\"/url \"https:\/\/github.com\/jlec\/rtail\/releases\/download\/v${VERSION}\/rtail-${VERSION}-x86_64-apple-darwin.tar.gz\"/" Formula/rtail.rb
-          sed -i "s/sha256 \".*\" # x86_64/sha256 \"${{ steps.checksums.outputs.intel_sha }}\" # x86_64/" Formula/rtail.rb
-          sed -i "s/url \".*aarch64-apple-darwin.tar.gz\"/url \"https:\/\/github.com\/jlec\/rtail\/releases\/download\/v${VERSION}\/rtail-${VERSION}-aarch64-apple-darwin.tar.gz\"/" Formula/rtail.rb
-          sed -i "s/sha256 \".*\" # aarch64/sha256 \"${{ steps.checksums.outputs.arm_sha }}\" # aarch64/" Formula/rtail.rb
-
-      - name: Commit and push formula update
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add Formula/rtail.rb
-          git commit -m "chore: update Homebrew formula to v${{ steps.version.outputs.version }}"
-          git push
